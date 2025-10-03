@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Principal - SSGMCE HUB</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+    .section {
+      background-color: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+    }
+    .principal-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+    textarea {
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5 pt-5">
+    <h1 class="text-center">Principal</h1>
+
+    <!-- Form for uploading information -->
+    <div class="section mb-4">
+      <form id="principalForm">
+        <div class="form-group">
+          <label for="principalImage">Upload Principal Image:</label>
+          <input type="file" class="form-control-file" id="principalImage" accept="image/*" required>
+        </div>
+        <div class="form-group">
+          <label for="principalName">Name:</label>
+          <input type="text" class="form-control" id="principalName" placeholder="Dr. S. B. Somani" required>
+        </div>
+        <div class="form-group">
+          <label for="principalDesignation">Designation:</label>
+          <input type="text" class="form-control" id="principalDesignation" placeholder="Principal, SSGMCE" required>
+        </div>
+        <div class="form-group">
+          <label for="principalMessage">Welcome Message:</label>
+          <textarea class="form-control" id="principalMessage" rows="8" placeholder="Enter Principal's message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Upload & Show Info</button>
+      </form>
+    </div>
+
+    <!-- Display Uploaded Info -->
+    <div id="displaySection" class="section" style="display: none;">
+      <img id="displayImage" class="principal-img" alt="Uploaded Image"/>
+      <h3 id="displayName"></h3>
+      <p><strong id="displayDesignation"></strong></p>
+      <p id="displayMessage" style="text-align: justify;"></p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('principalForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Get input values
+      const name = document.getElementById('principalName').value;
+      const designation = document.getElementById('principalDesignation').value;
+      const message = document.getElementById('principalMessage').value;
+      const imageFile = document.getElementById('principalImage').files[0];
+
+      if (imageFile) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('displayImage').src = e.target.result;
+          document.getElementById('displayName').innerText = name;
+          document.getElementById('displayDesignation').innerText = designation;
+          document.getElementById('displayMessage').innerText = message;
+          document.getElementById('displaySection').style.display = 'block';
+        };
+        reader.readAsDataURL(imageFile);
+      }
+    });
+  </script>
+</body>
+</html>

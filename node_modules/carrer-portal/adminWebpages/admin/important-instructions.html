@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important Instructions - SSGMCE HUB</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        .navbar, .footer {
+            background-color: #333;
+        }
+        .section {
+            background-color: #2a2a2a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .form-group label {
+            color: #f39c12;
+        }
+        .announcement-preview {
+            background-color: #444;
+            padding: 15px;
+            border-radius: 8px;
+            display: none; /* Hidden until an announcement is posted */
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <a class="navbar-brand" href="#">SSGMCE HUB</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Back to Important Information</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center">Important Instructions</h1>
+
+        <div class="section">
+            <div class="section-title">General Instructions</div>
+            <ul>
+                <li>Students must carry two copies of their resume for every drive.</li>
+                <li>Ensure your resume is updated with the latest academic and extracurricular details.</li>
+                <li>Be punctual and arrive at least 30 minutes before the scheduled time.</li>
+                <li>Dress formally and bring a valid ID for verification.</li>
+            </ul>
+        </div>
+
+        <!-- Admin Announcement Form -->
+        <div class="section">
+            <div class="section-title">Post an Announcement</div>
+            <form id="announcementForm">
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" class="form-control" id="jobTitle" placeholder="Enter job title" required>
+                </div>
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" class="form-control" id="companyName" placeholder="Enter company name" required>
+                </div>
+                <div class="form-group">
+                    <label>Date & Time</label>
+                    <input type="datetime-local" class="form-control" id="jobDateTime" required>
+                </div>
+                <div class="form-group">
+                    <label>Venue</label>
+                    <input type="text" class="form-control" id="jobVenue" placeholder="Enter venue" required>
+                </div>
+                <div class="form-group">
+                    <label>Additional Details</label>
+                    <textarea class="form-control" id="jobDetails" rows="3" placeholder="Enter additional details (optional)"></textarea>
+                </div>
+                <button type="submit" class="btn btn-warning btn-block">Post Announcement</button>
+            </form>
+        </div>
+
+        <!-- Announcement Preview -->
+        <div class="section announcement-preview" id="announcementPreview">
+            <div class="section-title">Latest Announcement</div>
+            <h4 id="previewTitle"></h4>
+            <p><strong>Company:</strong> <span id="previewCompany"></span></p>
+            <p><strong>Date & Time:</strong> <span id="previewDateTime"></span></p>
+            <p><strong>Venue:</strong> <span id="previewVenue"></span></p>
+            <p><strong>Details:</strong> <span id="previewDetails"></span></p>
+        </div>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center">
+            <span>&copy; 2024 SSGMCE HUB. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("announcementForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Get input values
+            const jobTitle = document.getElementById("jobTitle").value;
+            const companyName = document.getElementById("companyName").value;
+            const jobDateTime = document.getElementById("jobDateTime").value;
+            const jobVenue = document.getElementById("jobVenue").value;
+            const jobDetails = document.getElementById("jobDetails").value || "No additional details provided.";
+
+            // Update the preview section
+            document.getElementById("previewTitle").textContent = jobTitle;
+            document.getElementById("previewCompany").textContent = companyName;
+            document.getElementById("previewDateTime").textContent = jobDateTime;
+            document.getElementById("previewVenue").textContent = jobVenue;
+            document.getElementById("previewDetails").textContent = jobDetails;
+
+            // Show the announcement preview
+            document.getElementById("announcementPreview").style.display = "block";
+
+            // Clear the form
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>

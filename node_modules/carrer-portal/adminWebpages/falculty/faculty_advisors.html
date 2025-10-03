@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Faculty Advisors - SSGMCE HUB</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+    .section {
+      background-color: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .faculty-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    a {
+      color: #ffcc00;
+    }
+    a:hover {
+      color: #ff9900;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5 pt-5">
+    <h1 class="text-center mb-4">Add Faculty Advisor</h1>
+
+    <form id="facultyForm" class="mb-5">
+      <div class="form-group">
+        <label for="facultyName">Name</label>
+        <input type="text" class="form-control" id="facultyName" placeholder="Enter name" required/>
+      </div>
+      <div class="form-group">
+        <label for="designation">Designation</label>
+        <input type="text" class="form-control" id="designation" placeholder="e.g. Assistant Professor" required/>
+      </div>
+      <div class="form-group">
+        <label for="department">Department</label>
+        <input type="text" class="form-control" id="department" placeholder="e.g. Computer Science & Engineering" required/>
+      </div>
+      <div class="form-group">
+        <label for="specialization">Specialization</label>
+        <input type="text" class="form-control" id="specialization" placeholder="e.g. Machine Learning" required/>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="e.g. example@ssgmce.ac.in" required/>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" class="form-control" id="phone" placeholder="e.g. +91 9876543210" required/>
+      </div>
+      <div class="form-group">
+        <label for="image">Upload Image</label>
+        <input type="file" class="form-control-file" id="image" accept="image/*" required/>
+      </div>
+      <button type="submit" class="btn btn-warning text-dark">Add Faculty</button>
+    </form>
+
+    <h2 class="text-center mb-4">Faculty Advisors</h2>
+    <div id="facultyList"></div>
+
+    <div class="text-center mt-4">
+      <a href="faculty.html" class="btn btn-secondary">Back to Faculty Members</a>
+    </div>
+  </div>
+
+  <script>
+    const facultyForm = document.getElementById("facultyForm");
+    const facultyList = document.getElementById("facultyList");
+
+    facultyForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("facultyName").value;
+      const designation = document.getElementById("designation").value;
+      const department = document.getElementById("department").value;
+      const specialization = document.getElementById("specialization").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const image = document.getElementById("image").files[0];
+
+      const reader = new FileReader();
+      reader.onload = function () {
+        const imageUrl = reader.result;
+
+        const section = document.createElement("div");
+        section.classList.add("section");
+
+        section.innerHTML = `
+          <img src="${imageUrl}" alt="Faculty Image" class="faculty-img">
+          <h3>${name}</h3>
+          <p><strong>Designation:</strong> ${designation}</p>
+          <p><strong>Department:</strong> ${department}</p>
+          <p><strong>Specialization:</strong> ${specialization}</p>
+          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+          <p><strong>Phone:</strong> <a href="tel:${phone}">${phone}</a></p>
+        `;
+
+        facultyList.appendChild(section);
+        facultyForm.reset();
+      };
+      if (image) reader.readAsDataURL(image);
+    });
+  </script>
+</body>
+</html>

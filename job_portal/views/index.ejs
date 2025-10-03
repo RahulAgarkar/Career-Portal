@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Portal</title>
+</head>
+<body>
+  <h1>Job Portal</h1>
+  <form action="/search" method="POST">
+    <input type="text" name="keyword" placeholder="Enter job title, e.g., Java Developer" required>
+    <button type="submit">Search</button>
+  </form>
+  
+  <% if (error) { %>
+    <p style="color: red;"><%= error %></p>
+  <% } %>
+
+  <% if (jobs) { %>
+    <h2>Search Results</h2>
+    <% jobs.forEach(site => { %>
+      <h3><%= site.site %> - Latest Jobs</h3>
+      <ul>
+        <% site.jobs.forEach(job => { %>
+          <li>
+            <strong>Title:</strong> <%= job.title %><br>
+            <strong>Company:</strong> <%= job.company %><br>
+            <strong>Location:</strong> <%= job.location %><br>
+            <strong>Date Posted:</strong> <%= job.datePosted %>
+          </li>
+        <% }) %>
+      </ul>
+    <% }) %>
+  <% } %>
+</body>
+</html>

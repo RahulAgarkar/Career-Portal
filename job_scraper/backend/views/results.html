@@ -1,0 +1,21 @@
+<!-- results.html - Display Search Results -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Search Results</title>
+</head>
+<body>
+    <h2>Job Search Results</h2>
+    <ul>
+        <!-- Loop through jobs passed from the server -->
+        {% for job in jobs %}
+        <li>
+            <strong>{{ job.title }}</strong> <br>
+            <em>{{ job.company }}</em> - {{ job.location }} <br>
+            <a href="{{ job.url }}" target="_blank">Apply Now</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

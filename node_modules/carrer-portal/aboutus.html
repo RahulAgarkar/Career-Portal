@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SSGMCE HUB</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        .navbar, .footer {
+            background-color: #333;
+        }
+        .navbar a {
+            color: #f39c12;
+        }
+        .navbar a:hover {
+            color: #fff;
+        }
+        .section {
+            background-color: #2a2a2a;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+        .section-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #f39c12;
+        }
+        .highlight {
+            color: #f39c12;
+        }
+        .container-fluid {
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+        .image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .skills-list, .highlights-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .skills-list li::before,
+        .highlights-list li::before {
+            content: "• ";
+            color: #f39c12;
+        }
+        .skills-list li,
+        .highlights-list li {
+            font-size: 1.2em;
+            margin: 5px 0;
+        }
+        .Resumebutton {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 12px;
+            transition-duration: 0.4s;
+        }
+        .Resumebutton:hover {
+            background-color: white;
+            color: black;
+            border: 2px solid #4CAF50;
+        }
+        /* Adjusted padding to ensure sections are visible below navbar */
+        .navbar {
+            padding-bottom: 20px; /* Added padding to the bottom of the navbar */
+        }
+        .section {
+            padding-top: 80px; /* Adjusted top padding to create space below navbar */
+            margin-top: 10px; /* Adjusted margin-top for overlap */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <a class="navbar-brand" href="#">SSGMCE HUB</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+            </ul>
+            <!-- <button class="Resumebutton" type="button">Resume Creator</button> -->
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container-fluid section" id="about-us">
+        <h1 class="section-title">About SSGMCE HUB</h1>
+        <p>
+            Welcome to <span class="highlight">SSGMCE Career Hub</span>, the one-stop platform for connecting students with leading companies for placement opportunities.
+            Our mission is to foster a seamless bridge between academia and the corporate world. At SSGMCE, we empower
+            students with technical, analytical, and interpersonal skills, preparing them to excel in a competitive job
+            market. We offer personalized career guidance, placement training, and robust infrastructure to ensure the best
+            career outcomes.
+        </p>
+    </section>
+
+    <!-- Infrastructure Section -->
+    <section class="container-fluid section" id="infrastructure">
+        <h2 class="section-title">Campus Infrastructure</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <p>
+                    Our college provides state-of-the-art infrastructure, modern classrooms, computer labs, research centers, and sports facilities.
+                    The placement cell offers dedicated spaces for company interactions, interview processes, and skill-enhancement workshops.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <img src="Images/campus_infrastructure.jpg" alt="College Infrastructure" class="image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="container-fluid section" id="skills">
+        <h2 class="section-title">Key Skills Imparted</h2>
+        <ul class="skills-list">
+            <li><strong>Technical Skills:</strong> Java, Python, C++, SQL, HTML, CSS, JavaScript, React, Node.js, Bootstrap</li>
+            <li><strong>Data Management:</strong> MySQL, MongoDB</li>
+            <li><strong>Software Development:</strong> SDLC, Version Control, Agile Methodologies</li>
+            <li><strong>Cloud & DevOps:</strong> AWS, Docker, Jenkins</li>
+            <li><strong>Communication & Teamwork:</strong> Leadership, Collaboration, Problem-Solving</li>
+        </ul>
+    </section>
+
+    <!-- Placement Highlights Section -->
+    <section class="container-fluid section" id="highlights">
+        <h2 class="section-title">Placement Highlights</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <p>
+                    Over the years, SSGMCE has built a strong reputation for successful placements across leading MNCs. Our students have been hired by
+                    top companies such as TCS, Infosys, Capgemini, Accenture, and many more, offering competitive salary packages.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <img src="Images/placement_highlights.jpg" alt="Placement Highlights" class="image">
+            </div>
+        </div>
+        <ul class="highlights-list">
+            <li>Average Package: <strong>8 LPA</strong></li>
+            <li>Highest Package: <strong>20 LPA</strong></li>
+            <li>Number of Companies Visiting: <strong>50+</strong></li>
+            <li>Successful Placements: <strong>200+ students placed annually</strong></li>
+            <li>Strong Alumni Network in Leading Corporations</li>
+        </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center">
+            <span>&copy; 2024 SSGMCE HUB. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheduled Drives</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .form-container {
+            background-color: #2a2a2a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        label {
+            font-weight: bold;
+        }
+        .preview-container {
+            margin-top: 10px;
+            background-color: #1e1e1e;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white">
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center">Scheduled Drives</h1>
+
+        <!-- Form for Company A -->
+        <div class="form-container">
+            <h4>Post Schedule for Company A</h4>
+            <form onsubmit="postSchedule(event, 'companyAPreview', 'companyAName', 'companyADate')">
+                <div class="form-group">
+                    <label for="companyAName">Company Name:</label>
+                    <input type="text" id="companyAName" class="form-control" placeholder="Company A">
+                </div>
+                <div class="form-group">
+                    <label for="companyADate">Drive Date:</label>
+                    <input type="date" id="companyADate" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-warning">Post Schedule</button>
+            </form>
+            <div id="companyAPreview"></div>
+        </div>
+
+        <!-- Form for Company B -->
+        <div class="form-container">
+            <h4>Post Schedule for Company B</h4>
+            <form onsubmit="postSchedule(event, 'companyBPreview', 'companyBName', 'companyBDate')">
+                <div class="form-group">
+                    <label for="companyBName">Company Name:</label>
+                    <input type="text" id="companyBName" class="form-control" placeholder="Company B">
+                </div>
+                <div class="form-group">
+                    <label for="companyBDate">Drive Date:</label>
+                    <input type="date" id="companyBDate" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-warning">Post Schedule</button>
+            </form>
+            <div id="companyBPreview"></div>
+        </div>
+
+        <!-- Form for Company C -->
+        <div class="form-container">
+            <h4>Post Schedule for Company C</h4>
+            <form onsubmit="postSchedule(event, 'companyCPreview', 'companyCName', 'companyCDate')">
+                <div class="form-group">
+                    <label for="companyCName">Company Name:</label>
+                    <input type="text" id="companyCName" class="form-control" placeholder="Company C">
+                </div>
+                <div class="form-group">
+                    <label for="companyCDate">Drive Date:</label>
+                    <input type="date" id="companyCDate" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-warning">Post Schedule</button>
+            </form>
+            <div id="companyCPreview"></div>
+        </div>
+
+        <a href="index.html" class="btn btn-light">Back to Home</a>
+    </div>
+
+    <script>
+        function postSchedule(event, previewId, companyNameId, companyDateId) {
+            event.preventDefault(); // Prevents page refresh
+
+            const companyName = document.getElementById(companyNameId).value;
+            const companyDate = document.getElementById(companyDateId).value;
+
+            if (companyName === "" || companyDate === "") {
+                alert("Please fill out all fields before posting.");
+                return;
+            }
+
+            const previewContainer = document.getElementById(previewId);
+            previewContainer.innerHTML = `
+                <div class="preview-container">
+                    <h5> ${companyName}</h5>
+                    <p> Drive Date: ${companyDate}</p>
+                </div>
+            `;
+
+            // Clear the form after posting
+            document.getElementById(companyNameId).value = "";
+            document.getElementById(companyDateId).value = "";
+        }
+    </script>
+</body>
+</html>

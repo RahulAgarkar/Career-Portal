@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SSGMCE HUB</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        .navbar, .footer {
+            background-color: #333;
+        }
+
+        .form-section, .contact-section {
+            background-color: #2a2a2a;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .form-section h2, .contact-section h2 {
+            color: #f39c12;
+        }
+
+        .form-control, .btn-primary {
+            border-radius: 8px;
+        }
+
+        .footer {
+            padding: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .contact-card {
+            background-color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .contact-card h5, .contact-card p {
+            margin: 0;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <a class="navbar-brand" href="#">SSGMCE HUB</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Placement Drives</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Records</a></li>
+                <li class="nav-item active"><a class="nav-link" href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5 pt-5">
+        <!-- Feedback Form Section -->
+        <div class="form-section">
+            <h2>Feedback Form</h2>
+            <p>If you have any queries or feedback, feel free to fill out the form below. We'll get back to you as soon as possible.</p>
+            <form action="http://localhost:3002/submit" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea class="form-control" id="message" name="message" rows="5" placeholder="Enter your message"></textarea>
+                </div>
+                <!-- Document Uploads -->
+
+                <button type="submit" class="btn btn-primary mt-3">Submit</button>
+            </form>
+        </div>
+
+        <!-- Contact Information Section -->
+        <div class="contact-section">
+            <h2>Faculty Contacts</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <h5>Dr. Principal Name</h5>
+                        <p>Position: Principal</p>
+                        <p>Email: principal@ssgmce.ac.in</p>
+                        <p>Phone: +91-1234567890</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <h5>Mr. T&P Head Name</h5>
+                        <p>Position: Training & Placement Head</p>
+                        <p>Email: tphead@ssgmce.ac.in</p>
+                        <p>Phone: +91-1234567890</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <h5>Mr. CSE T&P Advisor Name</h5>
+                        <p>Position: CSE T&P Advisor</p>
+                        <p>Email: cse.tp@ssgmce.ac.in</p>
+                        <p>Phone: +91-1234567890</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <h5>Mr. IT T&P Advisor Name</h5>
+                        <p>Position: IT T&P Advisor</p>
+                        <p>Email: it.tp@ssgmce.ac.in</p>
+                        <p>Phone: +91-1234567890</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <h5>Mr. E&TC T&P Advisor Name</h5>
+                        <p>Position: E&TC T&P Advisor</p>
+                        <p>Email: entc.tp@ssgmce.ac.in</p>
+                        <p>Phone: +91-1234567890</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <h5>Mr. Electrical T&P Advisor Name</h5>
+                        <p>Position: Electrical T&P Advisor</p>
+                        <p>Email: electrical.tp@ssgmce.ac.in</p>
+                        <p>Phone: +91-1234567890</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-card">
+                        <h5>Mr. Mechanical T&P Advisor Name</h5>
+                        <p>Position: Mechanical T&P Advisor</p>
+                        <p>Email: mechanical.tp@ssgmce.ac.in</p>
+                        <p>Phone: +91-1234567890</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <span>&copy; 2024 SSGMCE HUB. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

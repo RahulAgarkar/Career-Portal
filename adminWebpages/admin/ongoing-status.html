@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ongoing Drive Status</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script>
+        function postDriveStatus(formId) {
+            let company = document.getElementById(`company-name-${formId}`).value;
+            let currentRound = document.getElementById(`current-round-${formId}`).value;
+            let nextRound = document.getElementById(`next-round-${formId}`).value;
+            let date = document.getElementById(`date-${formId}`).value;
+            let time = document.getElementById(`time-${formId}`).value;
+
+            if (company && currentRound && nextRound && date && time) {
+                let previewSection = document.getElementById("drive-status-preview");
+                let newStatus = document.createElement("li");
+                newStatus.innerHTML = `<strong>${company}</strong>: ${currentRound} ongoing - Next: ${nextRound} (${date}, ${time})`;
+                previewSection.appendChild(newStatus);
+
+                // Clear form fields
+                document.getElementById(`status-form-${formId}`).reset();
+            } else {
+                alert("Please fill all fields before posting.");
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark text-white">
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center">Ongoing Drive Status - Admin Panel</h1>
+
+        <!-- Form for Company A -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company A</h4>
+            <form id="status-form-1">
+                <input type="text" id="company-name-1" class="form-control mb-2" placeholder="Company Name (e.g., Company A)">
+                <input type="text" id="current-round-1" class="form-control mb-2" placeholder="Current Round (e.g., Technical Round)">
+                <input type="text" id="next-round-1" class="form-control mb-2" placeholder="Next Round (e.g., HR Round)">
+                <input type="date" id="date-1" class="form-control mb-2">
+                <input type="time" id="time-1" class="form-control mb-2">
+                <button type="button" class="btn btn-warning" onclick="postDriveStatus(1)">Post Status</button>
+            </form>
+        </div>
+
+        <!-- Form for Company B -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company B</h4>
+            <form id="status-form-2">
+                <input type="text" id="company-name-2" class="form-control mb-2" placeholder="Company Name (e.g., Company B)">
+                <input type="text" id="current-round-2" class="form-control mb-2" placeholder="Current Round (e.g., Technical Round)">
+                <input type="text" id="next-round-2" class="form-control mb-2" placeholder="Next Round (e.g., HR Round)">
+                <input type="date" id="date-2" class="form-control mb-2">
+                <input type="time" id="time-2" class="form-control mb-2">
+                <button type="button" class="btn btn-warning" onclick="postDriveStatus(2)">Post Status</button>
+            </form>
+        </div>
+
+        <!-- Form for Company C -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company C</h4>
+            <form id="status-form-3">
+                <input type="text" id="company-name-3" class="form-control mb-2" placeholder="Company Name (e.g., Company C)">
+                <input type="text" id="current-round-3" class="form-control mb-2" placeholder="Current Round (e.g., Technical Round)">
+                <input type="text" id="next-round-3" class="form-control mb-2" placeholder="Next Round (e.g., HR Round)">
+                <input type="date" id="date-3" class="form-control mb-2">
+                <input type="time" id="time-3" class="form-control mb-2">
+                <button type="button" class="btn btn-warning" onclick="postDriveStatus(3)">Post Status</button>
+            </form>
+        </div>
+
+        <!-- Form for Company D -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company D</h4>
+            <form id="status-form-4">
+                <input type="text" id="company-name-4" class="form-control mb-2" placeholder="Company Name (e.g., Company D)">
+                <input type="text" id="current-round-4" class="form-control mb-2" placeholder="Current Round (e.g., Technical Round)">
+                <input type="text" id="next-round-4" class="form-control mb-2" placeholder="Next Round (e.g., HR Round)">
+                <input type="date" id="date-4" class="form-control mb-2">
+                <input type="time" id="time-4" class="form-control mb-2">
+                <button type="button" class="btn btn-warning" onclick="postDriveStatus(4)">Post Status</button>
+            </form>
+        </div>
+
+        <!-- Form for Company E -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company E</h4>
+            <form id="status-form-5">
+                <input type="text" id="company-name-5" class="form-control mb-2" placeholder="Company Name (e.g., Company E)">
+                <input type="text" id="current-round-5" class="form-control mb-2" placeholder="Current Round (e.g., Technical Round)">
+                <input type="text" id="next-round-5" class="form-control mb-2" placeholder="Next Round (e.g., HR Round)">
+                <input type="date" id="date-5" class="form-control mb-2">
+                <input type="time" id="time-5" class="form-control mb-2">
+                <button type="button" class="btn btn-warning" onclick="postDriveStatus(5)">Post Status</button>
+            </form>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="card bg-secondary text-white p-3">
+            <h4>Posted Drive Status</h4>
+            <ul id="drive-status-preview" class="list-unstyled">
+                <li><strong>Company A</strong>: Technical Round ongoing - Next: HR Round (Today, 11:00 AM)</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="btn btn-warning mt-3">Back to Home</a>
+    </div>
+</body>
+</html>

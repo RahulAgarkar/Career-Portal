@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Information - SSGMCE HUB</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+        .navbar, .footer {
+            background-color: #333;
+        }
+        .section {
+            background-color: #2a2a2a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .faculty-member {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .faculty-photo {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            margin-right: 20px;
+        }
+        .faculty-description {
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <a class="navbar-brand" href="#">SSGMCE HUB</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <!-- <li class="nav-item"><a class="nav-link" href="#director">Director</a></li>
+                <li class="nav-item"><a class="nav-link" href="#principal">Principal</a></li>
+                <li class="nav-item"><a class="nav-link" href="#tp-head">T&P Head</a></li> -->
+                <li class="nav-item"><a class="nav-link" href="/index.html">Home </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center">Faculty Members</h1>
+
+        <!-- Director Section -->
+        <!-- <div id="director" class="section">
+            <div class="section-title">Director</div>
+            <div class="faculty-member">
+                <img src="director-photo.jpg" alt="Director Photo" class="faculty-photo">
+                <div class="faculty-description">
+                    <p><strong>Name:</strong> Dr. [Director Name]</p>
+                    <p><strong>Description:</strong> The Director oversees all academic and administrative functions, ensuring quality education and overall institutional growth.</p>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- Principal Section -->
+        <div id="principal" class="section">
+            <div class="section-title">Principal</div>
+            <div class="faculty-member">
+                <img src="/Images/principal_c.png" alt="Principal Photo" class="faculty-photo">
+                <div class="faculty-description">
+                    <p><strong>Name:</strong> Dr.S.B Somani</p>
+                    <p><strong>Description:</strong> The Principal is responsible for the academic administration of the college, focusing on curriculum improvement, faculty management, and student well-being.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- T&P Head Section -->
+        <div id="tp-head" class="section">
+            <div class="section-title">Training & Placement Officer</div>
+            <div class="faculty-member">
+                <img src="/Images/TPO_Adesh Solanke.jpg" alt="T&P Head Photo" class="faculty-photo">
+                <div class="faculty-description">
+                    <p><strong>Name:</strong>Dr. Adish Solanke </p>
+                    <p><strong>Description:</strong> The T&P Head coordinates all training and placement activities, helping students connect with top companies and prepare for their careers.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Faculty Advisors Section -->
+        <div id="faculty-advisors" class="section">
+            <div class="section-title">Faculty Advisors</div>
+
+            <!-- CSE Faculty Advisor -->
+            <div class="faculty-member">
+                <img src="cse-faculty-photo.jpg" alt="CSE Faculty Advisor Photo" class="faculty-photo">
+                <div class="faculty-description">
+                    <p><strong>Name:</strong> Dr. [CSE Faculty Advisor Name]</p>
+                    <p><strong>Department:</strong> Computer Science & Engineering</p>
+                    <p><strong>Description:</strong> The CSE T&P Faculty Advisor supports students in securing internships and placements within the IT industry.</p>
+                </div>
+            </div>
+
+            <!-- IT Faculty Advisor -->
+            <div class="faculty-member">
+                <img src="it-faculty-photo.jpg" alt="IT Faculty Advisor Photo" class="faculty-photo">
+                <div class="faculty-description">
+                    <p><strong>Name:</strong> Dr. [IT Faculty Advisor Name]</p>
+                    <p><strong>Department:</strong> Information Technology</p>
+                    <p><strong>Description:</strong> The IT T&P Faculty Advisor assists students in preparing for roles in the technology sector with a focus on industry-relevant skills.</p>
+                </div>
+            </div>
+
+            <!-- E&TC Faculty Advisor -->
+            <div class="faculty-member">
+                <img src="entc-faculty-photo.jpg" alt="E&TC Faculty Advisor Photo" class="faculty-photo">
+                <div class="faculty-description">
+                    <p><strong>Name:</strong> Dr. [E&TC Faculty Advisor Name]</p>
+                    <p><strong>Department:</strong> Electronics & Telecommunication Engineering</p>
+                    <p><strong>Description:</strong> The E&TC T&P Faculty Advisor aids students in securing placement opportunities in the electronics and telecom sectors.</p>
+                </div>
+            </div>
+
+            <!-- Electrical Faculty Advisor -->
+            <div class="faculty-member">
+                <img src="electrical-faculty-photo.jpg" alt="Electrical Faculty Advisor Photo" class="faculty-photo">
+                <div class="faculty-description">
+                    <p><strong>Name:</strong> Dr. [Electrical Faculty Advisor Name]</p>
+                    <p><strong>Department:</strong> Electrical Engineering</p>
+                    <p><strong>Description:</strong> The Electrical T&P Faculty Advisor guides students in their placement journey, particularly in the power and electrical industries.</p>
+                </div>
+            </div>
+
+            <!-- Mechanical Faculty Advisor -->
+            <div class="faculty-member">
+                <img src="mechanical-faculty-photo.jpg" alt="Mechanical Faculty Advisor Photo" class="faculty-photo">
+                <div class="faculty-description">
+                    <p><strong>Name:</strong> Dr. [Mechanical Faculty Advisor Name]</p>
+                    <p><strong>Department:</strong> Mechanical Engineering</p>
+                    <p><strong>Description:</strong> The Mechanical T&P Faculty Advisor focuses on preparing students for careers in the manufacturing, automotive, and mechanical sectors.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center">
+            <span>&copy; 2024 SSGMCE HUB. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

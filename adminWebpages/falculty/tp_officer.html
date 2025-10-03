@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Training & Placement Officer - SSGMCE HUB</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+    .section {
+      background-color: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+    }
+    .tpo-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+    textarea {
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5 pt-5">
+    <h1 class="text-center">Training & Placement Officer</h1>
+
+    <!-- Form Section -->
+    <div class="section mb-4">
+      <form id="tpoForm">
+        <div class="form-group">
+          <label for="tpoImage">Upload Image:</label>
+          <input type="file" class="form-control-file" id="tpoImage" accept="image/*" required>
+        </div>
+        <div class="form-group">
+          <label for="tpoName">Name:</label>
+          <input type="text" class="form-control" id="tpoName" placeholder="Prof. Adesh B. Solanke" required>
+        </div>
+        <div class="form-group">
+          <label for="tpoDesignation">Designation:</label>
+          <input type="text" class="form-control" id="tpoDesignation" placeholder="Training & Placement Officer, SSGMCE" required>
+        </div>
+        <div class="form-group">
+          <label for="tpoMessage">Message:</label>
+          <textarea class="form-control" id="tpoMessage" rows="8" placeholder="Enter TPO's message here..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="tpoContact">Contact Info:</label>
+          <textarea class="form-control" id="tpoContact" rows="3" placeholder="Mobile No.: 9422926420&#10;Email ID: placements@ssgmce.ac.in, absolanke@ssgmce.ac.in" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Upload & Show Info</button>
+      </form>
+    </div>
+
+    <!-- Display Uploaded Info -->
+    <div id="displaySection" class="section" style="display: none;">
+      <img id="displayImage" class="tpo-img" alt="Uploaded Image" />
+      <h3 id="displayName"></h3>
+      <p><strong id="displayDesignation"></strong></p>
+      <p id="displayMessage" style="text-align: justify;"></p>
+      <p id="displayContact" style="text-align: justify;"></p>
+      <a href="faculty.html" class="btn btn-secondary mt-3">Back to Faculty Members</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('tpoForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('tpoName').value;
+      const designation = document.getElementById('tpoDesignation').value;
+      const message = document.getElementById('tpoMessage').value;
+      const contact = document.getElementById('tpoContact').value;
+      const imageFile = document.getElementById('tpoImage').files[0];
+
+      if (imageFile) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById('displayImage').src = e.target.result;
+          document.getElementById('displayName').innerText = name;
+          document.getElementById('displayDesignation').innerText = designation;
+          document.getElementById('displayMessage').innerText = message;
+          document.getElementById('displayContact').innerHTML = contact.replace(/\n/g, '<br>');
+          document.getElementById('displaySection').style.display = 'block';
+        };
+        reader.readAsDataURL(imageFile);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script>
+        function postResult(formId) {
+            let company = document.getElementById(`company-name-${formId}`).value;
+            let package = document.getElementById(`package-${formId}`).value;
+            let numSelected = document.getElementById(`num-selected-${formId}`).value;
+            let studentDetails = document.getElementById(`students-${formId}`).value;
+
+            if (company && package && numSelected && studentDetails) {
+                let previewSection = document.getElementById("results-preview");
+                let newResult = document.createElement("li");
+                newResult.innerHTML = `<strong>${company}</strong>: ${numSelected} Students Selected - Package: ${package} LPA <br>
+                                       <a href="#" onclick="downloadResult('${company}', '${package}', '${numSelected}', '${studentDetails}')">Download Detailed Results</a>`;
+                previewSection.appendChild(newResult);
+
+                // Clear form fields after posting
+                document.getElementById(`result-form-${formId}`).reset();
+            } else {
+                alert("Please fill all fields before posting.");
+            }
+        }
+
+        function downloadResult(company, package, numSelected, studentDetails) {
+            let csvContent = `Company,Package (LPA),Number of Students,Students (Name - Branch)\n`;
+            csvContent += `${company},${package},${numSelected},"${studentDetails.replace(/\n/g, '; ')}"`;
+
+            let blob = new Blob([csvContent], { type: "text/csv" });
+            let link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `${company}_Results.csv`;
+            link.click();
+        }
+    </script>
+</head>
+<body class="bg-dark text-white">
+    <div class="container mt-5 pt-5">
+        <h1 class="text-center">Results - Admin Panel</h1>
+
+        <!-- Form for Company A -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company A</h4>
+            <form id="result-form-1">
+                <input type="text" id="company-name-1" class="form-control mb-2" placeholder="Company Name (e.g., Company A)">
+                <input type="number" id="package-1" class="form-control mb-2" placeholder="Package (LPA)">
+                <input type="number" id="num-selected-1" class="form-control mb-2" placeholder="Number of Students Selected">
+                <textarea id="students-1" class="form-control mb-2" placeholder="Enter Student Names with Branch (e.g., John - CSE, Alice - IT)" rows="3"></textarea>
+                <button type="button" class="btn btn-warning" onclick="postResult(1)">Post Result</button>
+            </form>
+        </div>
+
+        <!-- Form for Company B -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company B</h4>
+            <form id="result-form-2">
+                <input type="text" id="company-name-2" class="form-control mb-2" placeholder="Company Name (e.g., Company B)">
+                <input type="number" id="package-2" class="form-control mb-2" placeholder="Package (LPA)">
+                <input type="number" id="num-selected-2" class="form-control mb-2" placeholder="Number of Students Selected">
+                <textarea id="students-2" class="form-control mb-2" placeholder="Enter Student Names with Branch (e.g., John - CSE, Alice - IT)" rows="3"></textarea>
+                <button type="button" class="btn btn-warning" onclick="postResult(2)">Post Result</button>
+            </form>
+        </div>
+
+        <!-- Form for Company C -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company C</h4>
+            <form id="result-form-3">
+                <input type="text" id="company-name-3" class="form-control mb-2" placeholder="Company Name (e.g., Company C)">
+                <input type="number" id="package-3" class="form-control mb-2" placeholder="Package (LPA)">
+                <input type="number" id="num-selected-3" class="form-control mb-2" placeholder="Number of Students Selected">
+                <textarea id="students-3" class="form-control mb-2" placeholder="Enter Student Names with Branch (e.g., John - CSE, Alice - IT)" rows="3"></textarea>
+                <button type="button" class="btn btn-warning" onclick="postResult(3)">Post Result</button>
+            </form>
+        </div>
+
+        <!-- Form for Company D -->
+        <div class="card bg-secondary text-white p-3 mb-3">
+            <h4>Company D</h4>
+            <form id="result-form-4">
+                <input type="text" id="company-name-4" class="form-control mb-2" placeholder="Company Name (e.g., Company D)">
+                <input type="number" id="package-4" class="form-control mb-2" placeholder="Package (LPA)">
+                <input type="number" id="num-selected-4" class="form-control mb-2" placeholder="Number of Students Selected">
+                <textarea id="students-4" class="form-control mb-2" placeholder="Enter Student Names with Branch (e.g., John - CSE, Alice - IT)" rows="3"></textarea>
+                <button type="button" class="btn btn-warning" onclick="postResult(4)">Post Result</button>
+            </form>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="card bg-secondary text-white p-3">
+            <h4>Posted Results</h4>
+            <ul id="results-preview" class="list-unstyled">
+                <!-- Results will be dynamically added here after posting -->
+            </ul>
+        </div>
+
+        <a href="index.html" class="btn btn-warning mt-3">Back to Home</a>
+    </div>
+</body>
+</html>

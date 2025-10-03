@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            text-align: center;
+            margin: 20px;
+        }
+        h2 {
+            color: #f39c12;
+        }
+        input, select, button {
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+        input, select {
+            width: 250px;
+            background-color: #2a2a2a;
+            color: #fff;
+            border: 1px solid #f39c12;
+        }
+        button {
+            background-color: #f39c12;
+            color: #1a1a1a;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #ffcc5c;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.1);
+        }
+        canvas {
+            margin-top: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Mark Attendance</h2>
+
+        <!-- Replaced input with select dropdown -->
+        <select id="studentName">
+            <option value="" disabled selected>Select Student Name</option>
+            <option>Rahul Sharma</option>
+            <option>Priya Verma</option>
+            <option>Amit Singh</option>
+            <option>Neha Desai</option>
+            <option>Rohit Mehta</option>
+            <option>Simran Kaur</option>
+            <option>Aditya Joshi</option>
+            <option>Kavya Iyer</option>
+            <option>Yash Patel</option>
+            <option>Anjali Nair</option>
+            <option>Vikram Rao</option>
+            <option>Sneha Kulkarni</option>
+            <option>Arjun Reddy</option>
+            <option>Divya Sharma</option>
+            <option>Siddharth Jain</option>
+            <option>Ishita Agarwal</option>
+            <option>Manav Sinha</option>
+            <option>Tanya Bansal</option>
+            <option>Harsh Kapoor</option>
+            <option>Pooja Mishra</option>
+        </select>
+
+        <select id="status">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+        <button onclick="markAttendance()">Submit</button>
+
+        <h2>Attendance Percentage</h2>
+        <canvas id="attendanceChart" width="400" height="400"></canvas>
+
+        <h2>Add Module</h2>
+        <input type="text" id="description" placeholder="Description">
+        <input type="datetime-local" id="dateTime">
+        <input type="number" id="hours" placeholder="Hours">
+        <input type="text" id="moduleNumber" placeholder="Module Number">
+        <input type="text" id="keyOutcomes" placeholder="Key Outcomes">
+        <input type="text" id="resourcePerson" placeholder="Resource Person">
+        <button onclick="addModule()">Add Module</button>
+    </div>
+
+    <script>
+        // Mark Attendance
+        async function markAttendance() {
+            const studentName = document.getElementById("studentName").value;
+            const status = document.getElementById("status").value;
+
+            if (!studentName) {
+                alert("Please select a student.");
+                return;
+            }
+
+            await fetch("http://localhost:5000/api/attendance/mark", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ studentName, date: new Date().toISOString().split('T')[0], status })
+            });
+
+            alert("Attendance Marked!");
+            updateChart();
+        }
+
+        // Update Pie Chart
+        let chartInstance = null;
+
+        async function updateChart() {
+            const response = await fetch("http://localhost:5000/api/attendance/percentage");
+            const data = await response.json();
+
+            const ctx = document.getElementById("attendanceChart").getContext("2d");
+
+            if (chartInstance) chartInstance.destroy(); // destroy previous chart
+
+            chartInstance = new Chart(ctx, {
+                type: "pie",
+                data: {
+                    labels: ["Present", "Absent"],
+                    datasets: [{
+                        data: [data.percentage, 100 - data.percentage],
+                        backgroundColor: ["green", "red"]
+                    }]
+                }
+            });
+        }
+
+        // Add Module
+        async function addModule() {
+            const moduleData = {
+                description: document.getElementById("description").value,
+                dateTime: document.getElementById("dateTime").value,
+                hours: document.getElementById("hours").value,
+                moduleNumber: document.getElementById("moduleNumber").value,
+                keyOutcomes: document.getElementById("keyOutcomes").value,
+                resourcePerson: document.getElementById("resourcePerson").value
+            };
+
+            await fetch("http://localhost:5000/api/modules/add", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(moduleData)
+            });
+
+            alert("Module Added!");
+        }
+
+        // Initialize chart on load
+        updateChart();
+    </script>
+</body>
+</html>

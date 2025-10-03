@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement - SSGMCE HUB</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+
+    .navbar,
+    .footer {
+      background-color: #333;
+    }
+
+    .section {
+      background-color: #2a2a2a;
+      padding: 30px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+
+    .section-title {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    input,
+    textarea {
+      background-color: #444;
+      border: none;
+      color: #fff;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #ccc;
+    }
+
+    .btn-submit {
+      margin-top: 10px;
+      background-color: #ffc107;
+      color: black;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+    }
+
+    .uploaded-entry {
+      margin-top: 15px;
+      padding: 15px;
+      background-color: #1e1e1e;
+      border-left: 4px solid #ffc107;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <a class="navbar-brand" href="#">SSGMCE HUB</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container mt-5 pt-5">
+    <h1 class="text-center mb-4">Placement Portal - Submit All Details</h1>
+
+    <form id="mainForm">
+      <div class="section">
+        <div class="section-title">Upcoming Companies</div>
+        <input type="text" class="form-control mb-2" placeholder="Company Name" id="upcomingCompany" required />
+        <input type="date" class="form-control mb-2" id="upcomingDate" required />
+      </div>
+
+      <div class="section">
+        <div class="section-title">Company Details</div>
+        <input type="text" class="form-control mb-2" placeholder="Package Offered (e.g., 6 LPA)" id="companyPackage"
+          required />
+        <input type="number" class="form-control mb-2" placeholder="No. of Students Placed" id="companyStudents"
+          required />
+      </div>
+
+      <div class="section">
+        <div class="section-title">Student Placement Records</div>
+        <input type="text" class="form-control mb-2" placeholder="Student Name" id="studentName" required />
+        <input type="text" class="form-control mb-2" placeholder="Placed in Company" id="studentCompany" required />
+      </div>
+
+      <div class="section">
+        <div class="section-title">Skills Needed</div>
+        <textarea class="form-control mb-2" rows="3" placeholder="Enter required skills (e.g., Java, React, DSA)"
+          id="skillsText" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-submit btn-block">Submit All</button>
+    </form>
+
+    <div id="responseOutput" class="mt-4"></div>
+  </div>
+
+  <footer class="footer mt-auto py-3">
+    <div class="container text-center">
+      <span>&copy; 2024 SSGMCE HUB. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mainForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const data = {
+        upcomingCompany: document.getElementById('upcomingCompany').value,
+        upcomingDate: document.getElementById('upcomingDate').value,
+        companyPackage: document.getElementById('companyPackage').value,
+        companyStudents: document.getElementById('companyStudents').value,
+        studentName: document.getElementById('studentName').value,
+        studentCompany: document.getElementById('studentCompany').value,
+        skillsText: document.getElementById('skillsText').value
+      };
+
+      try {
+        const response = await fetch('http://localhost:3004/api/placement', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        displayResponse(result.data);
+        this.reset();
+      } catch (error) {
+        console.error('Error submitting data:', error);
+      }
+    });
+
+    function displayResponse(data) {
+      const output = document.getElementById('responseOutput');
+      output.innerHTML = `
+        <div class="uploaded-entry">
+          <strong>Upcoming Company:</strong> ${data.upcomingCompany} (${data.upcomingDate})<br/>
+          <strong>Package:</strong> ${data.companyPackage}, Students Placed: ${data.companyStudents}<br/>
+          <strong>Student:</strong> ${data.studentName} placed in ${data.studentCompany}<br/>
+          <strong>Skills:</strong> ${data.skillsText}
+        </div>
+      `;
+    }
+  </script>
+
+
+</body>
+
+</html>

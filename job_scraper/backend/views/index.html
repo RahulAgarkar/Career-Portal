@@ -1,0 +1,70 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naukri Job Scraper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Naukri Job Scraper</h1>
+    <form id="filterForm">
+        <input type="text" id="company" placeholder="Company Name" required>
+        <input type="text" id="location" placeholder="Location" required>
+        <input type="text" id="jobRole" placeholder="Job Role" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Scraped Job Listings:</h2>
+    <div id="results"></div>
+
+    <script>
+        document.getElementById('filterForm').onsubmit = async function(event) {
+            event.preventDefault();
+
+            const company = document.getElementById('company').value;
+            const location = document.getElementById('location').value;
+            const jobRole = document.getElementById('jobRole').value;
+
+            const response = await fetch(`/scrape?company=${company}&location=${location}&jobRole=${jobRole}`);
+            const data = await response.json();
+
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+            data.forEach(job => {
+                resultsDiv.innerHTML += `
+                    <div>
+                        <h3>${job.title}</h3>
+                        <p>${job.company}</p>
+                        <p>${job.location}</p>
+                        <p>${job.experience}</p>
+                        <p>${job.skills}</p>
+                    </div>
+                `;
+            });
+        };
+    </script>
+</body>
+</html> -->
+
+
+<!-- index.html - Job Search Form -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Job Search Portal</title>
+</head>
+<body>
+    <h2>Job Search Portal</h2>
+    <form action="/search" method="POST">
+        <label>Job Title:</label>
+        <input type="text" name="title" placeholder="Software Developer" required><br><br>
+        <label>Location:</label>
+        <input type="text" name="location" placeholder="Pune, Maharashtra, IND"><br><br>
+        <label>Experience:</label>
+        <input type="text" name="experience" placeholder="2-5 years"><br><br>
+        <button type="submit">Search Jobs</button>
+    </form>
+</body>
+</html>

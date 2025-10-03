@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - SSGMCE HUB</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+    .login-container {
+      margin-top: 8%;
+      max-width: 450px;
+      background-color: #2a2a2a;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(240, 173, 78, 0.3);
+    }
+    .form-control {
+      background-color: #333;
+      color: #fff;
+      border: 1px solid #555;
+    }
+    .btn-warning {
+      background-color: #f0ad4e;
+      color: #000;
+      font-weight: bold;
+    }
+    .btn-warning:hover {
+      background-color: #e69500;
+    }
+    .msg {
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container d-flex justify-content-center align-items-center">
+    <div class="login-container text-center">
+      <h2 class="mb-4 text-warning">SSGMCE HUB </h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <input type="text" class="form-control mb-3" id="username" placeholder="Enter Username" required />
+          <input type="password" class="form-control mb-3" id="password" placeholder="Enter Password" required />
+        </div>
+        <button type="button" class="btn btn-warning btn-block" onclick="login()">Login</button>
+        <div id="loginMsg" class="msg mt-3"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const msg = document.getElementById("loginMsg");
+
+      if (user === "student" && pass === "123") {
+        msg.innerHTML = "<div class='alert alert-success'>Welcome, Student!</div>";
+        setTimeout(() => {
+          window.location.href = "/index.html"; // <-- Change path as needed
+        }, 1000);
+      } else if (user === "admin" && pass === "a123") {
+        msg.innerHTML = "<div class='alert alert-success'>Welcome, Admin!</div>";
+        setTimeout(() => {
+          window.location.href = "/adminWebpages/admin/home.html"; // <-- Change path as needed
+        }, 1000);
+      } else {
+        msg.innerHTML = "<div class='alert alert-danger'>Invalid username or password!</div>";
+      }
+    }
+  </script>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

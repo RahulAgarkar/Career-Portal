@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Uploaded Documents</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+        }
+
+        .navbar,
+        .footer {
+            background-color: #333;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        .btn-primary {
+            background-color: #f39c12;
+            border-color: #f39c12;
+        }
+
+        .table {
+            background-color: #2a2a2a;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="#">Admin Panel</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="text-center">Uploaded Documents</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>SSC Marksheet</th>
+                    <th>HSC Marksheet</th>
+                    <th>Semesters</th>
+                </tr>
+            </thead>
+            <tbody id="documentsTable">
+                <!-- Data will be populated here dynamically -->
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center">
+            <span>&copy; 2024 SSGMCE HUB. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch("http://localhost:2001/students") // Correct API URL
+                .then(response => response.json())
+                .then(data => {
+                    const tableBody = document.getElementById("documentsTable");
+                    tableBody.innerHTML = "";
+
+                    data.forEach(doc => {
+                        const row = `<tr>
+                    <td>${doc.name}</td>
+                    <td>${doc.email}</td>
+                    <td><a href="http://127.0.0.1:5500/documents.html?file=${doc.ssc}" target="_blank">SSC</a></td>
+                    <td><a href="http://127.0.0.1:5500/documents.html?file=${doc.hsc}" target="_blank">HSC</a></td>
+                    <td>
+                        <a href="http://127.0.0.1:5500/documents.html?file=${doc.sem1}" target="_blank">Sem 1</a> | 
+                        <a href="http://127.0.0.1:5500/documents.html?file=${doc.sem2}" target="_blank">Sem 2</a> | 
+                        <a href="http://127.0.0.1:5500/documents.html?file=${doc.sem3}" target="_blank">Sem 3</a> | 
+                        <a href="http://127.0.0.1:5500/documents.html?file=${doc.sem4}" target="_blank">Sem 4</a> | 
+                        <a href="http://127.0.0.1:5500/documents.html?file=${doc.sem5}" target="_blank">Sem 5</a> | 
+                        <a href="http://127.0.0.1:5500/documents.html?file=${doc.sem6}" target="_blank">Sem 6</a>
+                    </td>
+                </tr>`;
+                        tableBody.innerHTML += row;
+                    });
+                })
+                .catch(error => console.error("Error fetching documents:", error));
+        });
+
+    </script>
+</body>
+
+</html>

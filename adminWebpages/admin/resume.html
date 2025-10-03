@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Info - SSGMCE HUB</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+    .navbar, .footer {
+      background-color: #333;
+    }
+    .content-section {
+      background-color: #2a2a2a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    .section-title {
+      font-size: 1.8em;
+      margin-bottom: 15px;
+      text-align: center;
+      color: #f0ad4e;
+    }
+    .content {
+      font-size: 1em;
+      line-height: 1.6;
+      color: #ddd;
+    }
+    .highlight {
+      color: #f0ad4e;
+      font-weight: bold;
+    }
+    .btn-warning {
+      background-color: #f0ad4e;
+      color: #000;
+    }
+    .output-card {
+      background-color: #1c1c1c;
+      border: 1px solid #444;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      color: #eee;
+    }
+    input, textarea {
+      background-color: #333 !important;
+      color: #fff !important;
+      border: 1px solid #555;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <a class="navbar-brand" href="#">SSGMCE HUB</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="http://localhost:8501">ATS Resume Checker</a></li>
+        <li class="nav-item"><a class="nav-link" href="http://localhost:5000">Resume Creator</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container mt-5 pt-5">
+    <h1 class="text-center mb-4">Resume Information Form</h1>
+
+    <!-- Resume Sections -->
+    <form id="resumeForm">
+      <!-- Contact Information -->
+      <div class="content-section">
+        <div class="section-title">Contact Information</div>
+        <div class="form-group">
+          <input type="text" class="form-control mb-2" placeholder="Full Name" name="name" required>
+          <input type="email" class="form-control mb-2" placeholder="Email" name="email" required>
+          <input type="text" class="form-control mb-2" placeholder="Phone" name="phone" required>
+          <input type="text" class="form-control mb-2" placeholder="LinkedIn URL" name="linkedin">
+          <label class="text-light mt-2">Upload Profile Image</label>
+          <input type="file" class="form-control-file mb-2" name="image">
+        </div>
+        <button type="button" class="btn btn-warning" onclick="submitSection('contact')">Submit</button>
+        <div id="output-contact" class="output-card"></div>
+      </div>
+
+      <!-- Objective -->
+      <div class="content-section">
+        <div class="section-title">Objective</div>
+        <div class="form-group">
+          <textarea class="form-control mb-2" name="objective" placeholder="Write your career objective..." rows="3" required></textarea>
+        </div>
+        <button type="button" class="btn btn-warning" onclick="submitSection('objective')">Submit</button>
+        <div id="output-objective" class="output-card"></div>
+      </div>
+
+      <!-- Education -->
+      <div class="content-section">
+        <div class="section-title">Education</div>
+        <div class="form-group">
+          <input type="text" class="form-control mb-2" placeholder="Degree (e.g., B.E. in CSE)" name="degree">
+          <input type="text" class="form-control mb-2" placeholder="Institution Name" name="institution">
+          <input type="text" class="form-control mb-2" placeholder="Graduation Year" name="year">
+        </div>
+        <button type="button" class="btn btn-warning" onclick="submitSection('education')">Submit</button>
+        <div id="output-education" class="output-card"></div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="content-section">
+        <div class="section-title">Technical Skills</div>
+        <div class="form-group">
+          <input type="text" class="form-control mb-2" placeholder="List your technical skills separated by commas" name="skills">
+        </div>
+        <button type="button" class="btn btn-warning" onclick="submitSection('skills')">Submit</button>
+        <div id="output-skills" class="output-card"></div>
+      </div>
+
+      <!-- Projects -->
+      <div class="content-section">
+        <div class="section-title">Projects</div>
+        <div class="form-group">
+          <input type="text" class="form-control mb-2" placeholder="Project Title" name="projectTitle">
+          <textarea class="form-control mb-2" name="projectDesc" placeholder="Project Description..." rows="3"></textarea>
+        </div>
+        <button type="button" class="btn btn-warning" onclick="submitSection('projects')">Submit</button>
+        <div id="output-projects" class="output-card"></div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="content-section">
+        <div class="section-title">Certifications</div>
+        <div class="form-group">
+          <input type="text" class="form-control mb-2" placeholder="Certification Name" name="certification">
+        </div>
+        <button type="button" class="btn btn-warning" onclick="submitSection('certifications')">Submit</button>
+        <div id="output-certifications" class="output-card"></div>
+      </div>
+    </form>
+  </div>
+
+  <footer class="footer mt-auto py-3">
+    <div class="container text-center">
+      <span>&copy; 2024 SSGMCE HUB. All Rights Reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    function submitSection(section) {
+      const form = document.forms["resumeForm"];
+      let output = document.getElementById(`output-${section}`);
+      output.innerHTML = ""; // Clear previous content
+
+      switch (section) {
+        case "contact":
+          const name = form.name.value;
+          const email = form.email.value;
+          const phone = form.phone.value;
+          const linkedin = form.linkedin.value;
+          const imageFile = form.image.files[0];
+          if (imageFile) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              output.innerHTML = `
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong>Email:</strong> ${email}</p>
+                <p><strong>Phone:</strong> ${phone}</p>
+                <p><strong>LinkedIn:</strong> <a href="${linkedin}" target="_blank">${linkedin}</a></p>
+                <img src="${e.target.result}" alt="Profile Image" width="120" class="mt-2 rounded"/>
+              `;
+            };
+            reader.readAsDataURL(imageFile);
+          } else {
+            output.innerHTML = `
+              <p><strong>Name:</strong> ${name}</p>
+              <p><strong>Email:</strong> ${email}</p>
+              <p><strong>Phone:</strong> ${phone}</p>
+              <p><strong>LinkedIn:</strong> <a href="${linkedin}" target="_blank">${linkedin}</a></p>
+            `;
+          }
+          break;
+
+        case "objective":
+          output.innerHTML = `<p>${form.objective.value}</p>`;
+          break;
+
+        case "education":
+          output.innerHTML = `
+            <p><strong>Degree:</strong> ${form.degree.value}</p>
+            <p><strong>Institution:</strong> ${form.institution.value}</p>
+            <p><strong>Graduation Year:</strong> ${form.year.value}</p>
+          `;
+          break;
+
+        case "skills":
+          output.innerHTML = `<p><strong>Skills:</strong> ${form.skills.value}</p>`;
+          break;
+
+        case "projects":
+          output.innerHTML = `
+            <p><strong>Title:</strong> ${form.projectTitle.value}</p>
+            <p><strong>Description:</strong> ${form.projectDesc.value}</p>
+          `;
+          break;
+
+        case "certifications":
+          output.innerHTML = `<p><strong>Certification:</strong> ${form.certification.value}</p>`;
+          break;
+      }
+    }
+  </script>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
